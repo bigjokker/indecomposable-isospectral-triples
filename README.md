@@ -1,0 +1,13 @@
+# Indecomposable isospectral lattice triples in every dimension at least four
+
+For every dimension at least four the construction gives infinitely many similarity classes of triples. The three even integral lattices in each triple are indecomposable, pairwise nonisometric and have the same ordinary theta series. Taking their duals gives irreducible isospectral flat tori. The result bounds the choir number from below.
+
+Read the [manuscript](paper/main.pdf) or its [LaTeX source](paper/main.tex). The proof for the varying dimension is uniform. The small enumerations for its base lattices can be checked directly with Python 3.9 or later.
+
+    python -I -B check.py
+
+The program enumerates nine graph residues per member, all twelve hexagonal symmetries, and the complete short shells that distinguish the three rank-four bases. It also constructs sample Grams in dimensions five and six. The three integral basis changes are in [bases.json](bases.json). To build the manuscript locally, run `tectonic --outdir paper paper/main.tex` from this directory with Tectonic and its TeX bundle available.
+
+This is a local prepublication edition by **bigjokker**. The manuscript acknowledges AI-assisted research, drafting and checks. See the [publication by Mårdby, Rowlett and Rydell](https://doi.org/10.1090/proc/17579), [their preprint v1](https://arxiv.org/abs/2412.16709v1) and [the rank-four exact-three paper](https://doi.org/10.5281/zenodo.23853936) for background.
+
+[Licensing](LICENSE.md)

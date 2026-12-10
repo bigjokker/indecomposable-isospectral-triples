@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\Aut}{Aut}
+\title{Indecomposable isospectral lattice triples in every dimension at least four}
+\author{bigjokker}
+\date{Local manuscript for review, 10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In every dimension \(n\ge4\) we construct infinitely many similarity classes of triples of positive definite even integral lattices with a common theta series. The members of each triple are pairwise nonisometric and orthogonally indecomposable. In dimension four the construction uses planes modulo three in two copies of the hexagonal lattice. A single residue coordinate couples each plane to any number of new axes. A short-vector argument recovers the added space from the metric and forces the automorphism group of each lifted member to be \(\{\pm I\}\).
+\end{abstract}
+
+\section{Statement and conventions}
+An integral lattice has Gram matrix \(G\) and squared norm \(x^tGx\). We use \(\Theta_L(q)=\sum_{x\in L}q^{(x,x)/2}\). A lattice is indecomposable if it has no orthogonal decomposition into nonzero sublattices. Similarity allows a common positive scaling of lengths.
+\begin{theorem}
+For each \(n\ge4\), infinitely many similarity classes of triples of even integral indecomposable lattices in dimension \(n\) have equal ordinary theta series and pairwise nonisometric members.
+\end{theorem}
+Equivalently their duals give period lattices of mutually isospectral, nonisometric, irreducible flat tori. Indeed, the Laplace eigenvalues of the torus with period lattice \(L^*\) are \(4\pi^2(x,x)\) for \(x\in L\), with multiplicity. Duality preserves orthogonal direct sums and isometry.
+
+M{\aa}rdby, Rowlett and Rydell constructed an irreducible six-dimensional isospectral triple \cite{mrr}. In the Outlook of their 2024 preprint they conjectured choir numbers two in dimensions four and five and three in dimension six \cite{mrrpre}. The theorem gives a lower bound of three in every dimension under consideration. An earlier paper studies the full theta fibres of the underlying rank-four tensor construction \cite{tensor}. The present proof requires only the small finite calculations described below.
+
+\section{Three graph planes}
+Write \(E=\Z[\omega]\), \(\omega^2=\omega-1\). In coordinates \(z=x+y\omega\), \(N(z)=x^2+xy+y^2\). Give \(E^2\) half squared norm
+\[
+ q_c(x,y)=3N(x)+\operatorname{Tr}(\bar x y)+cN(y)
+         =3N(x+y/3)+(c-1/3)N(y).
+\]
+For \(i=0,1,2\), define \(L_i(c)=\{(x,y)\in E^2:y\equiv\Phi_i x\bmod 3E\}\) with
+\[
+ \Phi_0=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad
+ \Phi_1=\begin{pmatrix}1&1\\1&0\end{pmatrix},\quad
+ \Phi_2=\begin{pmatrix}-1&1\\1&0\end{pmatrix}.
+\]
+Each map is invertible modulo three. Write \(f(x,y)\) for the first integer coordinate of \(x\) modulo three.
+\begin{lemma}\label{orbit}
+The nine residues of each graph plane have the same multiset of labels. A label consists of the orbit of \((x,y)\) under simultaneous hexagonal isometries modulo three and the indicator of \(f=0\).
+\end{lemma}
+\begin{proof}
+For a reproducible finite check put \(H=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)\).
+Enumerate the six integral columns \(v\) with \(v^tHv=2\). All lie in \(\{-1,0,1\}^2\) by the norm formula. The twelve matrices \(U=(v,w)\) with \(v^tHw=1\) are precisely \(\Aut(H)\). For each of the nine \(x\in\F_3^2\), set \(y=\Phi_i x\), and use the lexicographically least pair \((Ux,Uy)\pmod3\), with entries in \(\{0,1,2\}\). The sorted lists with the indicator agree for all three \(i\). The routine \texttt{finite\_graph\_check} gives the entire enumeration. The same twelve matrices are distinct modulo three. Exactly two satisfy \(U\Phi_i=\Phi_i U\bmod3\) for each \(i\), and none satisfy \(U\Phi_i=\Phi_j U\bmod3\) if \(i\ne j\).
+\end{proof}
+An equal orbit label gives an ambient isometry between the corresponding cosets of \(3E^2\). Summing over the nine cosets proves equality of the three theta series for every \(c>1/3\).
+
+\section{Dimension four}
+Take any integer \(c\ge28\). Completing the square shows that \(q_c>27\) if \(y\ne0\). If \(y=0\) the graph equation gives \(x\in3E\). Thus the shortest vectors are exactly the six \((3u,0)\) with \(N(u)=1\); their real span \(V\) is intrinsic.
+
+An isometry between two members preserves \(V\) and its orthogonal complement. In the orthogonal coordinates \((x+y/3,y)\) it therefore acts by \((U,V')\). Its action on the lattice intersection with the first plane, \(3E\), makes \(U\) a hexagonal isometry. The projection onto the second coordinate is all of \(E\) by invertibility of \(\Phi_i\) modulo three, so \(V'\) is also a hexagonal isometry. In the original coordinates the first component of the image is \(Ux+(U-V')y/3\). Integrality for every \(y\in E\) implies \(U=V'\bmod3\), hence \(U=V'\) by Lemma~\ref{orbit}. The graph equation now asks for \(U\Phi_i=\Phi_j U\bmod3\). The finite counts in that lemma give pairwise nonisometry and \(\Aut(L_i(c))=\{\pm I\}\).
+
+An orthogonal decomposition would give an additional automorphism by negating just one summand. All three members are therefore indecomposable. Each graph preimage has index nine in \(E^2\). Its determinant is \((27(3c-1))^2\), while its minimum squared norm stays 54. Distinct \(c\) give distinct similarity classes.
+
+\section{Adding dimensions}
+For the lift use the smaller base \(L_i=L_i(4)\). Its determinant is \(297^2\).
+We record the limited finite input needed at this parameter. Unimodular reductions of the three graph Grams give
+\[
+\scriptsize
+\begin{pmatrix}12&-1&4&-4\\-1&16&0&-5\\4&0&20&-3\\-4&-5&-3&28\end{pmatrix},\quad
+\begin{pmatrix}12&-4&1&-5\\-4&16&7&-2\\1&7&24&-9\\-5&-2&-9&30\end{pmatrix},\quad
+\begin{pmatrix}12&2&2&-1\\2&16&-3&3\\2&-3&20&-4\\-1&3&-4&26\end{pmatrix}.
+\]
+At each of the four diagonal lengths in each matrix there are exactly two vectors, the corresponding signed basis vectors. For a Gram \(G\), enumeration through squared norm \(b\) is complete in the box \(z_j^2\le b(G^{-1})_{jj}\), by Cauchy--Schwarz. The file \texttt{bases.json} gives the integral basis changes, and \texttt{check.py} verifies their determinants and these shell counts by integer arithmetic. The absolute pairing of the norm-12 and norm-16 lines is respectively \(1,4,2\), so the bases are nonisometric. All four lines are fixed by every automorphism and the first pairs nontrivially with the other three. The signs must agree, proving \(\Aut(L_i)=\{\pm I\}\). Alternatively, the construction below works using any one common choice \(c\ge28\), whose base properties already follow from the preceding section.
+
+Fix \(r\ge1\), give \(\Z^r\) Gram \(D_r=\operatorname{diag}(2,4,\ldots,2r)\), and scale the base Gram by an integer \(t>9r\). In the ambient orthogonal sum define
+\[
+ K_i(r,t)=\{(v,w):v\in L_i,\ w\in\Z^r,\ w_j\equiv f(v)\pmod3\quad(1\le j\le r)\}.
+\]
+By Lemma~\ref{orbit} the three sets of base residues can be matched coset by coset. Where \(f=0\) the added residues are zero for all three. Where \(f\ne0\), the two possible values are opposites in \(\F_3\), and negation of the added coordinates is an isometry of \(D_r\). The corresponding full cosets of \(3(E^2\oplus\Z^r)\) therefore have equal theta series.
+
+Every vector with nonzero projection to the base has squared norm at least \(2t>18r\), whereas \((0,3e_j)\) has squared norm \(18j\). Consequently the span of all vectors of squared norm at most \(18r\) is exactly the added space \(W\). Any isometry must respect it. Projection onto \(W^\perp\) recovers \(L_i\) with its Gram scaled by \(t\), so the lifted members remain pairwise nonisometric. An automorphism acts on the base as a scalar \(\varepsilon=\pm1\). On \(K_i\cap W=3\Z^r\) its action is a list of coordinate signs: the first axis is the unique shortest line, and the same argument applies successively to its orthogonal complements. A graph residue with \(f(v)=1\) forces every added sign to equal \(\varepsilon\bmod3\), hence to equal \(\varepsilon\). This proves indecomposability of every lifted member.
+
+Their common minimum squared norm is 18. Their determinants are
+\[
+       3^{2r} t^4\,297^2\,2^r r!,
+\]
+by the additional congruences of index \(3^r\). Thus increasing \(t\) supplies infinitely many similarity classes in each fixed dimension.
+
+\section*{Verification and acknowledgments}
+The companion program runs with the Python standard library. It also constructs the three Gram matrices in dimensions five and six for \(t=10,19\) and checks their determinants. The mathematical proof treats every admissible parameter. AI-assisted research, drafting and checking contributed to this manuscript. This edition is undergoing internal review.
+
+\begin{thebibliography}{9}
+\bibitem{mrr} G. M{\aa}rdby, J. Rowlett and F. Rydell, Three's company in six dimensions: irreducible, isospectral, non-isometric flat tori, \emph{Proc. Amer. Math. Soc.} \textbf{154} (2026), 2257--2266. \href{https://doi.org/10.1090/proc/17579}{doi:10.1090/proc/17579}.
+\bibitem{mrrpre} The same authors, preprint version 1, Outlook, 2024. \href{https://arxiv.org/abs/2412.16709v1}{arXiv:2412.16709v1}.
+\bibitem{tensor} bigjokker, Exactly three theta mates for a family of rank-four lattices, v1.0.0. \href{https://doi.org/10.5281/zenodo.23853936}{doi:10.5281/zenodo.23853936}.
+\end{thebibliography}
+\end{document}
