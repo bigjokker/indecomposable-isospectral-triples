@@ -8,6 +8,6 @@ Read the [manuscript](paper/main.pdf) or its [LaTeX source](paper/main.tex). The
 
 The program enumerates nine graph residues per member, all twelve hexagonal symmetries, and the complete short shells that distinguish the three rank-four bases. It also constructs sample Grams in dimensions five and six. The three integral basis changes are in [bases.json](bases.json). To build the manuscript locally, run `tectonic --outdir paper paper/main.tex` from this directory with Tectonic and its TeX bundle available.
 
-This is a local prepublication edition by **bigjokker**. The manuscript acknowledges AI-assisted research, drafting and checks. It has been reviewed internally by AI systems; no independent human review has been completed. See the [publication by Mårdby, Rowlett and Rydell](https://doi.org/10.1090/proc/17579), [their preprint v1](https://arxiv.org/abs/2412.16709v1) and [the rank-four exact-three paper](https://doi.org/10.5281/zenodo.23853936) for background.
+This preprint is by **bigjokker**. The manuscript acknowledges AI-assisted research, drafting and checks. It has been reviewed internally by AI systems; no independent human review has been completed. See the [publication by Mårdby, Rowlett and Rydell](https://doi.org/10.1090/proc/17579), [their preprint v1](https://arxiv.org/abs/2412.16709v1) and [the rank-four exact-three paper](https://doi.org/10.5281/zenodo.23853936) for background.
 
-[Licensing](LICENSE.md)
+[Licensing](LICENSE.md) · [Font credits](THIRD_PARTY.md) · [Changes](CHANGES.md) · [SHA-256 inventory](SHA256SUMS)
