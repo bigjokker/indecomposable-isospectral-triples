@@ -3,8 +3,19 @@ message: "Please cite the edition you used."
 title: "Indecomposable isospectral lattice triples in every dimension at least four"
 authors:
   - name: "bigjokker"
+    email: "wwwtim222@proton.me"
 type: software
 version: "2026-12-10"
+date-released: "2026-12-10"
+doi: "10.5281/zenodo.25068465"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25068465"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25068466"
+    description: "This version: first edition of 10 December 2026"
+repository-code: "https://github.com/bigjokker/indecomposable-isospectral-triples"
 license:
   - MIT
   - CC-BY-4.0
