@@ -4,3 +4,7 @@ title: "Indecomposable isospectral lattice triples in every dimension at least f
 authors:
   - name: "bigjokker"
 type: software
+version: "2026-12-10"
+license:
+  - MIT
+  - CC-BY-4.0
